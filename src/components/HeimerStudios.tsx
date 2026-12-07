@@ -48,7 +48,7 @@ const WORKS = [
 ]
 
 const MANIFESTO =
-  "We make 3D animation, VFX, motion graphics and brands that keep pace with your ideas. So you can focus on the story, while we shape how the world sees it."
+  "Our goal is to turn your ideas into unmistakable reality, giving you space to lead the story while we build the visual world around it. From rough concept to final execution, we make sure the result hits with clarity."
 
 function Roll({ children }: { children: React.ReactNode }) {
   return (
