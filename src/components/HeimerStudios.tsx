@@ -179,6 +179,16 @@ export default function HeimerStudios() {
             <img className="hs-hand hs-hand-top" src={tpl("hand-top")} alt="" width={500} height={400} />
             <img className="hs-hand hs-hand-bottom" src={tpl("hand-bottom")} alt="" width={516} height={444} />
           </div>
+          <div className="hs-hero-copy">
+            <h1 className="hs-display" aria-label={BRAND}>
+              <span className="hs-line">
+                <ScrambleText text="HEIMER" duration={1400} />
+              </span>
+              <span className="hs-line">
+                <ScrambleText text="STUDIOS" duration={1600} />
+              </span>
+            </h1>
+          </div>
           <div className="hs-hero-foot">
             <span>{clock || " "}</span>
             <span className="hs-explore" aria-hidden="true">
