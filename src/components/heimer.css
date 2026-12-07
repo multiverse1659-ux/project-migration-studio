@@ -147,6 +147,12 @@
 .hs-person h3 { margin-top: 14px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 3.2vw, 50px); line-height: 0.92; color: #fff; }
 .hs-person p { margin-top: 10px; font-size: 13px; opacity: 0.6; }
 .hs-plinks { margin-top: auto; display: flex; gap: 18px; font-size: 13px; opacity: 0.85; }
+.hs-plinks a { transition: opacity 0.3s; }
+.hs-mailto { font-size: 12.5px; word-break: break-word; }
+.hs-avatar svg { width: 46%; height: 46%; }
+.hs-avatar-gmail { background: #fff; color: #ea4335; }
+.hs-avatar-ig { background: #fff; }
+.hs-person a.hs-avatar { transition: transform 0.4s var(--ease); }
 
 /* closing card: gray picture, big name in the middle */
 .hs-ctawrap { padding: 0 32px 32px; }
@@ -155,6 +161,7 @@
 .hs-cta-tint { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(0, 0, 0, 0.45), transparent), linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)); }
 .hs-cta-text { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; padding: 0 16px; }
 .hs-cta-text h2 { margin-bottom: 34px; font-size: clamp(40px, 12.5vw, 230px); }
+.hs-cta-text h2.hs-cta-quote { margin-bottom: 0; font-size: clamp(23px, 4.3vw, 58px); line-height: 1.1; letter-spacing: -0.005em; }
 .hs-foot { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 15px; color: rgba(255, 255, 255, 0.9); }
 .hs-flinks { display: flex; gap: 28px; }
 .hs-mail { transition: opacity 0.3s; }
@@ -182,6 +189,8 @@
   .hs-tile:hover img { transform: scale(1.05); }
   .hs-in .hs-people:hover .hs-person { transform: rotate(0) translateY(-8px); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7); }
   .hs-flinks a:hover, .hs-mail:hover { opacity: 0.7; }
+  .hs-plinks a:hover { opacity: 0.7; }
+  .hs-person a.hs-avatar:hover { transform: scale(1.06); }
 }
 
 @keyframes hs-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -204,6 +213,8 @@
   .hs-g2 { grid-column: 1 / -1; }
   .hs-g7 { grid-column: 1 / -1; grid-row: span 1; }
   .hs-people { margin-top: 56px; }
+  .hs-plinks { font-size: 11.5px; gap: 12px; }
+  .hs-mailto { font-size: 11px; }
   .hs-ctawrap { padding: 0 12px 12px; }
   .hs-foot { left: 16px; right: 16px; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px; }
   .hs-flinks { gap: 16px; }

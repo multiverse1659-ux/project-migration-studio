@@ -1,5 +1,6 @@
 import * as React from "react"
 import { ScrambleText } from "./ScrambleText"
+import { GmailMark, InstagramMark } from "./BrandMarks"
 import "./heimer.css"
 
 /*
@@ -14,7 +15,10 @@ const TEMPLATE_ASSETS = "https://kedhar-components.pages.dev/crimson-reach-templ
 const WORK_BASE = `${import.meta.env.BASE_URL}work/`
 
 const BRAND = "HEIMER STUDIOS"
-const EMAIL = "multiverse1659@gmail.com"
+const EMAIL = "contact.heimer.studios@gmail.com"
+const INSTAGRAM_URL = "https://www.instagram.com/heimer.studios/"
+const INSTAGRAM_HANDLE = "@heimer.studios"
+const QUOTE = "Where an idea meets its maker, that's where we do our best work."
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a))
@@ -26,7 +30,7 @@ const wordLevel = (i: number, n: number, r: number) => clamp(r * (n + 4) - i, 0,
 const SERVICES = [
   { title: "3D Animation", items: ["Product & character animation", "Cinematic shots & camera work", "Modelling, texturing & rigging", "Lighting & rendering"] },
   { title: "VFX", items: ["Compositing", "Cleanup & rotoscoping", "Simulations & particles", "CGI blended into live footage"] },
-  { title: "Motion Graphic\nDesigning", items: ["Logo & title animation", "Promos & explainers", "Social media motion", "Lower thirds & overlays"] },
+  { title: "Motion Graphic", items: ["Logo & title animation", "Promos & explainers", "Social media motion", "Lower thirds & overlays"] },
   { title: "Brand Identity", items: ["Logo design", "Colour & typography systems", "Brand guidelines", "Stationery & merch"] },
   { title: "Graphic Designing", items: ["Posters & flyers", "Social media creatives", "Thumbnails & banners", "Print layouts"] },
   { title: "Video Editing", items: ["Reels & shorts", "YouTube & long-form", "Cuts, pacing & transitions", "Colour grading"] },
@@ -58,7 +62,6 @@ function Roll({ children }: { children: React.ReactNode }) {
 export default function HeimerStudios() {
   const rootRef = React.useRef<HTMLDivElement | null>(null)
   const [clock, setClock] = React.useState("")
-  const [copied, setCopied] = React.useState(false)
   const tpl = (id: string) => TEMPLATE_ASSETS + id + ".webp"
   const words = React.useMemo(() => MANIFESTO.split(" "), [])
 
@@ -143,16 +146,6 @@ export default function HeimerStudios() {
     const el = rootRef.current?.querySelector(sel)
     if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
   }
-  const copy = () => {
-    try {
-      navigator.clipboard?.writeText(EMAIL)
-    } catch {
-      /* clipboard can be blocked; the mailto still works */
-    }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
-
   return (
     <div ref={rootRef} className="hs-root">
       <div className="hs-navwrap">
@@ -171,7 +164,7 @@ export default function HeimerStudios() {
               <Roll>Contact</Roll>
             </a>
           </div>
-          <a className="hs-btn" href={"mailto:" + EMAIL}>
+          <a className="hs-btn" href="#" onClick={go(".hs-contact")}>
             <Roll>Get In Touch</Roll>
           </a>
         </nav>
@@ -185,19 +178,6 @@ export default function HeimerStudios() {
             <span className="hs-hero-glow" />
             <img className="hs-hand hs-hand-top" src={tpl("hand-top")} alt="" width={500} height={400} />
             <img className="hs-hand hs-hand-bottom" src={tpl("hand-bottom")} alt="" width={516} height={444} />
-          </div>
-          <div className="hs-hero-copy">
-            <h1 className="hs-display" aria-label="Where an idea meets its maker">
-              <span className="hs-line">
-                <ScrambleText text="WHERE AN IDEA" duration={1400} />
-              </span>
-              <span className="hs-line">
-                <ScrambleText text="MEETS ITS MAKER" duration={1600} />
-              </span>
-            </h1>
-            <p className="hs-in-word" style={{ animationDelay: "0.95s" }}>
-              that&rsquo;s where we do our best work.
-            </p>
           </div>
           <div className="hs-hero-foot">
             <span>{clock || " "}</span>
@@ -243,9 +223,6 @@ export default function HeimerStudios() {
             </article>
           ))}
         </div>
-        <a className="hs-btn hs-vision" href={"mailto:" + EMAIL}>
-          <Roll>Build Your Vision With Us</Roll>
-        </a>
       </section>
 
       {/* 4 — featured work: everything in one grid */}
@@ -279,29 +256,27 @@ export default function HeimerStudios() {
         </header>
         <div className="hs-people">
           <div className="hs-person">
-            <span className="hs-avatar">H.</span>
-            <h3>
-              Heimer
-              <br />
-              Studios
-            </h3>
-            <p>3D · VFX · Motion · Brand</p>
+            <a className="hs-avatar hs-avatar-gmail" href={"mailto:" + EMAIL} aria-label={"Email " + EMAIL}>
+              <GmailMark />
+            </a>
+            <h3>Gmail</h3>
+            <p>Projects, quotes &amp; questions</p>
             <div className="hs-plinks">
-              <a href={"mailto:" + EMAIL}>✉ Email</a>
-              <button onClick={copy}>{copied ? "✓ Copied" : "⧉ Copy"}</button>
+              <a className="hs-mailto" href={"mailto:" + EMAIL}>
+                {EMAIL}
+              </a>
             </div>
           </div>
           <div className="hs-person">
-            <span className="hs-avatar">S.</span>
-            <h3>
-              Say
-              <br />
-              Hello
-            </h3>
-            <p>Projects, collabs &amp; talks</p>
+            <a className="hs-avatar hs-avatar-ig" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Heimer Studios on Instagram">
+              <InstagramMark />
+            </a>
+            <h3>Instagram</h3>
+            <p>Reels, breaks &amp; behind the scenes</p>
             <div className="hs-plinks">
-              <a href={"mailto:" + EMAIL + "?subject=Project%20enquiry"}>✎ Brief</a>
-              <a href={"mailto:" + EMAIL + "?subject=Coffee%20chat"}>☕ Chat</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                {INSTAGRAM_HANDLE}
+              </a>
             </div>
           </div>
         </div>
@@ -313,29 +288,14 @@ export default function HeimerStudios() {
           <img className="hs-cta-img" src={tpl("statue")} alt="" loading="lazy" width={1536} height={1024} />
           <span className="hs-cta-tint" />
           <div className="hs-cta-text">
-            <h2 className="hs-display" aria-label={BRAND}>
-              <ScrambleText text={BRAND} duration={1600} />
+            <h2 className="hs-display hs-cta-quote" aria-label={QUOTE}>
+              Where an idea meets its maker,
+              <br />
+              that&rsquo;s where we do our best work.
             </h2>
-            <a className="hs-btn" href={"mailto:" + EMAIL}>
-              <Roll>Get In Touch</Roll>
-            </a>
           </div>
           <footer className="hs-foot">
             <span>&copy; 2026 {BRAND} | All Rights Reserved.</span>
-            <button onClick={copy} className="hs-mail">
-              {copied ? "Copied to clipboard" : EMAIL}
-            </button>
-            <span className="hs-flinks">
-              <a href="#" onClick={go(".hs-services")}>
-                Services
-              </a>
-              <a href="#" onClick={go(".hs-feat")}>
-                Featured Work
-              </a>
-              <a href="#" onClick={go(".hs-contact")}>
-                Contact
-              </a>
-            </span>
           </footer>
         </div>
       </section>
