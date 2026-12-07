@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ScrambleText } from "./ScrambleText"
 import { GmailMark, InstagramMark } from "./BrandMarks"
+import { SOFTWARE } from "./SoftwareMarks"
 import "./heimer.css"
 
 /*
@@ -210,6 +211,32 @@ export default function HeimerStudios() {
               </span>
             ))}
           </p>
+        </div>
+      </section>
+
+      {/* 2b — software marquee */}
+      <section className="hs-tools" id="tools" aria-labelledby="hs-tools-title">
+        <p id="hs-tools-title" className="hs-tools-label">Tools we work with</p>
+        <ul className="hs-sr">
+          {SOFTWARE.map((t) => (
+            <li key={t.name}>{t.name}</li>
+          ))}
+        </ul>
+        <div className="hs-marquee" aria-hidden="true">
+          <div className="hs-mtrack">
+            {[0, 1].map((k) => (
+              <div className="hs-mset" key={k}>
+                {SOFTWARE.map((t) => (
+                  <span className="hs-tool" key={t.name}>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d={t.path} />
+                    </svg>
+                    {t.name}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

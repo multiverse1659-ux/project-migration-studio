@@ -230,3 +230,20 @@
   .scramble-original { opacity: 1 !important; transform: none !important; transition: none; }
   .scramble-glyph { display: none; }
 }
+
+/* hero title scaled to the gap between the two hands' fingertips (art width = max(112cqw, 168cqh)) */
+.hs-hero h1 { font-size: min(calc(max(112cqw, 168cqh) * 0.112), 28cqw); }
+
+/* software marquee */
+.hs-tools { padding: 90px 0 100px; border-top: 1px solid rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.hs-tools-label { text-align: center; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 44px !important; }
+.hs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hs-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.hs-mtrack { display: flex; width: max-content; animation: hs-marquee 34s linear infinite; will-change: transform; }
+.hs-marquee:hover .hs-mtrack { animation-play-state: paused; }
+.hs-mset { display: flex; flex-shrink: 0; gap: 72px; padding-right: 72px; }
+.hs-tool { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.62); transition: color 0.3s; }
+.hs-tool svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.hs-tool:hover { color: #fff; }
+@keyframes hs-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 860px) { .hs-tools { padding: 64px 0 70px; } .hs-mset { gap: 44px; padding-right: 44px; } .hs-marquee { mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); } }
