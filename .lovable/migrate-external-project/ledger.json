@@ -1,0 +1,5 @@
+[
+{"capability":"code","source":"Vite React single page (HeimerStudios)","outcome":"migrate","status":"verified","next_action":"none"},
+{"capability":"assets","source":"public/work/*.webp, fontsource fonts","outcome":"migrate","status":"verified","next_action":"none"},
+{"capability":"schema/records/auth/storage/endpoints/schedules/secrets","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"}
+]
