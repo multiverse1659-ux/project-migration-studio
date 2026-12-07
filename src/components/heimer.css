@@ -52,21 +52,14 @@
   transition: width 0.7s var(--ease), height 0.7s var(--ease), top 0.7s var(--ease), background 0.5s, border-color 0.5s, border-radius 0.7s, box-shadow 0.5s, padding 0.7s var(--ease);
 }
 .hs-nav.hs-pill {
-  top: 16px; width: min(770px, calc(100% - 32px)); height: 52px; padding: 0 10px 0 22px; border-radius: 12px;
+  top: 16px; width: min(770px, calc(100% - 32px)); height: 52px; padding: 0 20px 0 22px; border-radius: 12px;
   background: rgba(24, 24, 24, 0.86); border-color: rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .hs-logo { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 28px; letter-spacing: 0.02em; color: #fff; line-height: 1; }
 .hs-nav.hs-pill .hs-logo { font-size: 22px; }
-.hs-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+.hs-links { margin-left: auto; display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
 .hs-links a { opacity: 0.82; transition: opacity 0.3s; }
-.hs-btn {
-  display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 8px;
-  background: var(--ink); color: #111; font-size: 12.5px; font-weight: 600;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s var(--ease), background 0.3s;
-}
-
 /* hero: the red plate and the two hands are now gray */
 .hs-hero { position: relative; padding: 32px; min-height: 520px; }
 .hs-hero-card { position: relative; height: 100%; border-radius: 16px; overflow: hidden; background: #1b1b1b; container-type: size; }
@@ -183,7 +176,6 @@
   .hs-root a:hover .hs-roll > span, .hs-root button:hover .hs-roll > span { transform: translateY(-105%); }
   .hs-root a:hover .hs-roll > span + span, .hs-root button:hover .hs-roll > span + span { transform: translateY(0); }
   .hs-links a:hover { opacity: 1; }
-  .hs-root .hs-btn:hover { background: #fff; transform: translateY(-1px); }
   .hs-row:hover h3 { text-shadow: 0 0 22px rgba(255, 255, 255, 0.85); }
   .hs-row:hover ul { color: var(--ink); }
   .hs-tile:hover img { transform: scale(1.05); }

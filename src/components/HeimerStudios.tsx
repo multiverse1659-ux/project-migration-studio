@@ -165,9 +165,6 @@ export default function HeimerStudios() {
               <Roll>Contact</Roll>
             </a>
           </div>
-          <a className="hs-btn" href="#" onClick={go(".hs-contact")}>
-            <Roll>Get In Touch</Roll>
-          </a>
         </nav>
       </div>
 
