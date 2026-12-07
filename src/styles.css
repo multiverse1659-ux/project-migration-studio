@@ -73,6 +73,8 @@
 }
 
 :root {
+  --studio-origin-bg: oklch(0 0 0);
+  --studio-origin-vignette: radial-gradient(ellipse 48% 65% at 50% 34%, oklch(0 0 0 / 0%) 24%, oklch(0 0 0 / 65%) 74%, oklch(0 0 0) 100%), linear-gradient(to bottom, oklch(0 0 0 / 10%) 25%, oklch(0 0 0 / 80%) 68%, oklch(0 0 0) 100%);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);

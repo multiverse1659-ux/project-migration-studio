@@ -2,14 +2,15 @@ import * as React from "react"
 import { ScrambleText } from "./ScrambleText"
 import { GmailMark, InstagramMark } from "./BrandMarks"
 import { SOFTWARE } from "./SoftwareMarks"
+import oppenheimerPortrait from "@/assets/oppenheimer-portrait.jpeg.asset.json"
 import "./heimer.css"
 
 /*
  * HEIMER STUDIOS — built on the Crimson Reach template (MIT, Kedhareswer Naidu).
  * Sections: hero (gray) → manifesto → our services → featured work (grid) → contact → closing card.
  *
- * The four template pictures (hero plate, two hands, closing picture) are still loaded from the template's
- * site. To self-host them, download hero / hand-top / hand-bottom / statue (.webp) into /public/assets/
+ * The three template pictures (hero plate and two hands) are still loaded from the template's
+ * site. To self-host them, download hero / hand-top / hand-bottom (.webp) into /public/assets/
  * and set TEMPLATE_ASSETS to `${import.meta.env.BASE_URL}assets/`.
  */
 const TEMPLATE_ASSETS = "https://kedhar-components.pages.dev/crimson-reach-template/"
@@ -19,7 +20,7 @@ const BRAND = "HEIMER STUDIOS"
 const EMAIL = "contact.heimer.studios@gmail.com"
 const INSTAGRAM_URL = "https://www.instagram.com/heimer.studios/"
 const INSTAGRAM_HANDLE = "@heimer.studios"
-const QUOTE = "Where an idea meets its maker, that's where we do our best work."
+const QUOTE = "Now I am become Death, the destroyer of worlds."
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a))
@@ -319,14 +320,14 @@ export default function HeimerStudios() {
       {/* 6 — closing card */}
       <section className="hs-ctawrap">
         <div className="hs-cta">
-          <img className="hs-cta-img" src={tpl("statue")} alt="" loading="lazy" width={1536} height={1024} />
+          <img className="hs-cta-img" src={oppenheimerPortrait.url} alt="J. Robert Oppenheimer wearing a porkpie hat" loading="lazy" width={539} height={510} />
           <span className="hs-cta-tint" />
           <div className="hs-cta-text">
-            <h2 className="hs-display hs-cta-quote" aria-label={QUOTE}>
-              Where an idea meets its maker,
-              <br />
-              that&rsquo;s where we do our best work.
+            <h2 className="hs-display hs-origin-wordmark" aria-label="Oppenheimer">
+              <span className="hs-origin-soft" aria-hidden="true">Oppen</span><span className="hs-origin-sharp" aria-hidden="true">heimer</span>
             </h2>
+            <p className="hs-origin-quote">{QUOTE}</p>
+            <p className="hs-origin-caption">Origin of Heimer — inspired by J. Robert Oppenheimer.</p>
           </div>
           <footer className="hs-foot">
             <span>&copy; 2026 {BRAND} | All Rights Reserved.</span>
