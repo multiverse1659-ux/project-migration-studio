@@ -224,7 +224,7 @@
 }
 
 /* hero title scaled to the gap between the two hands' fingertips (art width = max(112cqw, 168cqh)) */
-.hs-hero h1 { font-size: min(calc(max(112cqw, 168cqh) * 0.112), 28cqw); }
+.hs-hero h1 { font-size: min(calc(max(112cqw, 168cqh) * 0.123), 30cqw); }
 
 /* software marquee */
 .hs-tools { padding: 90px 0 100px; border-top: 1px solid rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
