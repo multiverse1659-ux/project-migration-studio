@@ -124,7 +124,7 @@ export default function HeimerStudios() {
         const r = cta.getBoundingClientRect()
         const p = reduced ? 1 : easeOut(clamp((vh - r.top) / (vh * 0.85)))
         cta.style.transform = "scale(" + mix(0.9, 1, p) + ")"
-        cta.style.borderRadius = mix(40, 16, p) + "px"
+        cta.style.borderRadius = mix(24, 0, p) + "px"
         ctaImg.style.transform = "scale(" + mix(1.18, 1, p) + ")"
         ctaText.style.filter = "blur(" + mix(14, 0, seg(p, 0.35, 1)) + "px)"
         ctaText.style.opacity = String(mix(0, 1, seg(p, 0.3, 0.9)))
